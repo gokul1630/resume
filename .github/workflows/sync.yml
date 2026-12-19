@@ -1,0 +1,25 @@
+name: Sync Resume
+
+permissions:
+  contents: write
+  actions: write
+  
+on:
+  schedule:
+    - cron: '0 0 * * *' # Daily at midnight
+  workflow_dispatch:
+  push:
+
+jobs:
+  fetch-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Sbrjt/overleaf-resume-syncer@v2
+        with:
+          overleaf_url: ${{ vars.OVERLEAF_URL }}
+
+          # Optional
+          gdrive_link: ${{ vars.GDRIVE_LINK }}
+          gdrive_service_account_key: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_KEY }}
+        
+      
